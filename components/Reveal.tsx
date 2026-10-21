@@ -1,68 +1,41 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, type ElementType, type ReactNode } from "react";
 
-export default function Reveal({
-  children,
-  delay = 0,
-}: {
-  children: React.ReactNode;
+type Props = {
+  children: ReactNode;
   delay?: number;
-}) {
+  as?: ElementType;
+  className?: string;
+};
 
-  const ref = useRef<HTMLDivElement | null>(null);
-
-  const [visible, setVisible] = useState(false);
+/** Entrada suave al aparecer en pantalla. Sin JS o con reduced-motion el contenido se ve directamente. */
+export default function Reveal({ children, delay = 0, as: Tag = "div", className = "" }: Props) {
+  const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-
+    const el = ref.current;
+    if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-
         if (entry.isIntersecting) {
-
-          setVisible(true);
-
+          el.classList.add("is-visible");
+          observer.disconnect();
         }
-
       },
-      {
-        threshold: 0.15,
-      }
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
-
-    if (ref.current) {
-
-      observer.observe(ref.current);
-
-    }
-
+    observer.observe(el);
     return () => observer.disconnect();
-
   }, []);
 
   return (
-
-    <div
+    <Tag
       ref={ref}
-      style={{
-        transitionDelay: `${delay}ms`,
-      }}
-      className={`
-        transition-all
-        duration-[1400ms]
-        ease-out
-        ${visible
-          ? "opacity-100 translate-y-0 blur-0"
-          : "opacity-0 translate-y-16 blur-sm"
-        }
-      `}
+      className={`reveal ${className}`}
+      style={delay ? ({ "--reveal-delay": `${delay}ms` } as React.CSSProperties) : undefined}
     >
-
       {children}
-
-    </div>
-
+    </Tag>
   );
-
 }

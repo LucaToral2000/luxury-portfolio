@@ -1,14 +1,10 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { dict } from "@/content/en";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://lucatoral.com";
-
+  const base = dict.site.url;
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
+    { url: base, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
+    { url: `${base}/archive`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
   ];
 }

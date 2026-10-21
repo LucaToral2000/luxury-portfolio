@@ -1,31 +1,34 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { isFinePointer, prefersReducedMotion } from "@/lib/media";
 
-export default function Parallax({
-  children,
-  speed = 0.15,
-}: {
-  children: React.ReactNode;
-  speed?: number;
-}) {
+export default function Parallax({ children, speed = 0.15, className = "" }: { children: ReactNode; speed?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (!ref.current) return;
+    const el = ref.current;
+    if (!el || !isFinePointer() || prefersReducedMotion()) return;
 
-      const y = window.scrollY;
-
-      ref.current.style.transform = `translateY(${y * speed}px)`;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      el.style.transform = `translate3d(0, ${window.scrollY * speed}px, 0)`;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
 
-    window.addEventListener("scroll", handleScroll);
-
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
     };
   }, [speed]);
 
-  return <div ref={ref}>{children}</div>;
+  return (
+    <div ref={ref} className={`will-change-transform ${className}`}>
+      {children}
+    </div>
+  );
 }

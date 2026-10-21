@@ -1,35 +1,154 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --ease-luxe: cubic-bezier(0.22, 0.61, 0.36, 1);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-hero-float: hero-float 7s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.9s var(--ease-luxe) both;
+
+  @keyframes hero-float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-4deg) scale(1);
+    }
+    25% {
+      transform: translateY(-22px) rotate(2deg) scale(1.015);
+    }
+    50% {
+      transform: translateY(-38px) rotate(5deg) scale(1.03);
+    }
+    75% {
+      transform: translateY(-14px) rotate(1deg) scale(1.015);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: #000;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-.columns-1 > * {
-  display: inline-block;
-  width: 100%;
+::selection {
+  background: rgb(255 255 255 / 0.9);
+  color: #000;
 }
 
-.break-inside-avoid {
-  break-inside: avoid;
+:focus-visible {
+  outline: 1px solid rgb(255 255 255 / 0.8);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Anclas: que el título no quede debajo del navbar fijo */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Lenis (scroll suave solo en escritorio) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Grano de película */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  opacity: 0.035;
+  background-image: url("/images/grain.png");
+  background-repeat: repeat;
+}
+@media (hover: hover) and (pointer: fine) {
+  .grain {
+    opacity: 0.05;
+    mix-blend-mode: soft-light;
+  }
+}
+
+/* Entradas al hacer scroll (componente Reveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition:
+    opacity 1.2s var(--ease-luxe),
+    transform 1.2s var(--ease-luxe);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Efecto de brillo que cruza las cards al hacer hover */
+.shine {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  height: 100%;
+  width: 40%;
+  rotate: 12deg;
+  background: rgb(255 255 255 / 0.2);
+  filter: blur(40px);
+  opacity: 0;
+  transition:
+    left 1.8s var(--ease-luxe),
+    opacity 1s var(--ease-luxe);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .shine {
+    left: 140%;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
