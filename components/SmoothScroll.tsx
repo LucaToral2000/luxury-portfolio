@@ -16,6 +16,9 @@ export default function SmoothScroll() {
       anchors: { offset: -80 },
     });
 
+    // Accesible para otros componentes (p. ej. el logo, que sube arriba del todo)
+    (window as Window & { __lenis?: Lenis }).__lenis = lenis;
+
     let frame = requestAnimationFrame(function raf(time) {
       lenis.raf(time);
       frame = requestAnimationFrame(raf);
@@ -23,6 +26,7 @@ export default function SmoothScroll() {
 
     return () => {
       cancelAnimationFrame(frame);
+      delete (window as Window & { __lenis?: Lenis }).__lenis;
       lenis.destroy();
     };
   }, []);

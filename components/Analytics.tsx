@@ -1,7 +1,9 @@
 "use client";
 
 import Script from "next/script";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { track } from "@/lib/track";
 
 export const CONSENT_EVENT = "lt:open-consent";
 const KEY = "lt-analytics-consent";
@@ -21,7 +23,20 @@ function readConsent(): Consent {
 /**
  * Google Analytics solo tras aceptar (RGPD). Banner discreto en la parte inferior.
  */
-export default function Analytics({ text, accept, decline }: { text: string; accept: string; decline: string }) {
+export default function Analytics({
+  text,
+  accept,
+  decline,
+  launchText,
+}: {
+  text: string;
+  accept: string;
+  decline: string;
+  /** Texto del banner en /launch (MOTLLE), que habla como estudio y no en primera persona */
+  launchText?: string;
+}) {
+  const pathname = usePathname();
+  const message = launchText && /(^|\/)launch(\/|$)/.test(pathname ?? "") ? launchText : text;
   const [consent, setConsent] = useState<Consent>(null);
   const [open, setOpen] = useState(false);
 
@@ -33,6 +48,16 @@ export default function Analytics({ text, accept, decline }: { text: string; acc
       const t = setTimeout(() => setOpen(true), 1500);
       return () => clearTimeout(t);
     }
+  }, []);
+
+  // Clics en enlaces y botones marcados con data-track → evento en GA (solo si hay consentimiento)
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-track]");
+      if (el?.dataset.track) track(el.dataset.track);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, []);
 
   useEffect(() => {
@@ -72,7 +97,7 @@ export default function Analytics({ text, accept, decline }: { text: string; acc
           open ? "visible translate-y-0 opacity-100" : "invisible translate-y-4 opacity-0"
         }`}
       >
-        <p className="leading-relaxed">{text}</p>
+        <p className="leading-relaxed">{message}</p>
         <div className="mt-4 flex shrink-0 gap-3 sm:mt-0">
           <button
             type="button"

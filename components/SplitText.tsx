@@ -1,0 +1,33 @@
+import { Fragment, type ElementType } from "react";
+
+/**
+ * Divide un texto en palabras enmascaradas para que suban una a una cuando su <Reveal> entra en pantalla.
+ * Server component: no añade JS. El texto completo va en aria-label para lectores de pantalla.
+ */
+export default function SplitText({
+  text,
+  as: Tag = "span",
+  className = "",
+  step = 55,
+  id,
+}: {
+  text: string;
+  id?: string;
+  as?: ElementType;
+  className?: string;
+  step?: number;
+}) {
+  const words = text.split(" ");
+  return (
+    <Tag id={id} className={className} aria-label={text}>
+      {words.map((w, i) => (
+        <Fragment key={`${w}-${i}`}>
+          <span aria-hidden className="split-word" style={{ "--d": `${i * step}ms` } as React.CSSProperties}>
+            <span>{w}</span>
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </Fragment>
+      ))}
+    </Tag>
+  );
+}

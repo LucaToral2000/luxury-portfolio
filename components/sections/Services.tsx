@@ -1,49 +1,51 @@
-import Image from "next/image";
+import AmbientVideo from "@/components/AmbientVideo";
 import Reveal from "@/components/Reveal";
-import { dict } from "@/content/en";
+import ServicesExplorer from "@/components/ServicesExplorer";
+import SplitText from "@/components/SplitText";
+import poster from "@/assets/images/services-ambient-poster.webp";
+import { toolRail } from "@/content/tools";
+import { getDict } from "@/lib/i18n";
 
+/**
+ * Services: "Editorial Tool Rail + Ambient Film".
+ * Fondo: vídeo macro de un engaste en oro (Pexels, ver _source/services/VIDEO-LICENSE.md) muy oscurecido,
+ * con más sombra en la zona de los textos (izquierda) y los reflejos asomando al centro y a la derecha.
+ */
 export default function Services() {
-  const { services } = dict;
+  const { services } = getDict();
 
   return (
-    <section id="services" className="relative z-10 border-t border-white/10 px-5 pb-24 pt-24 sm:px-8 md:px-20 md:pb-32">
-      <div className="mx-auto max-w-[1400px]">
-        <Reveal className="mb-16 max-w-[900px] md:mb-28">
-          <p className="mb-6 text-xs uppercase tracking-[0.45em] text-neutral-400 md:mb-8">{services.eyebrow}</p>
-          <h2 className="mb-8 text-[clamp(2.75rem,10vw,4.5rem)] font-extralight leading-[0.95] md:mb-10">{services.title}</h2>
-          <p className="max-w-[800px] text-lg leading-relaxed text-neutral-400 md:text-xl">{services.text}</p>
-          <p className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/10 px-4 py-2 text-[11px] uppercase tracking-[0.25em] text-neutral-300">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            {services.availability}
-          </p>
+    <section id="services" className="relative z-10 overflow-hidden border-t border-white/10 px-5 py-16 sm:px-8 md:px-20 md:py-24">
+      <AmbientVideo src="/video/services/services-ambient.mp4" poster={poster} className="opacity-60 saturate-[0.85] md:opacity-70" />
+      {/* Máscaras: negro arriba/abajo para fundir con las secciones vecinas, y más oscuro bajo los textos */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#000_0%,rgba(0,0,0,0.55)_22%,rgba(0,0,0,0.55)_78%,#000_100%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.9)_0%,rgba(0,0,0,0.78)_42%,rgba(0,0,0,0.32)_72%,rgba(0,0,0,0.5)_100%)] max-md:bg-[linear-gradient(180deg,rgba(0,0,0,0.7),rgba(0,0,0,0.82))]"
+      />
+      {/* Resplandor cálido muy suave */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_72%_45%,rgba(179,154,119,0.10),transparent_70%)]"
+      />
+
+      <div className="relative mx-auto max-w-[1500px]">
+        <Reveal className="mb-10 text-center md:mb-14">
+          <SplitText as="h2" className="text-[clamp(2.2rem,4.6vw,3.6rem)] font-extralight leading-[1]" text={services.title} />
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-2 md:gap-12">
-          {services.items.map((service, i) => (
-            <Reveal key={service.number} delay={(i % 2) * 120}>
-              <article className="h-full overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.02] transition-all duration-700 hover:-translate-y-2 hover:border-white/20 hover:bg-white/[0.04] md:rounded-[32px]">
-                <div className="relative h-[200px] overflow-hidden bg-neutral-900 md:h-[220px]">
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt}
-                    fill
-                    sizes="(min-width: 768px) 46vw, 92vw"
-                    placeholder="blur"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-7 md:p-10">
-                  <p className="mb-5 text-sm text-neutral-400 md:mb-6">{service.number}</p>
-                  <h3 className="mb-4 text-2xl font-extralight md:mb-6 md:text-3xl">{service.title}</h3>
-                  <p className="leading-relaxed text-neutral-400">{service.text}</p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={120}>
+          <ServicesExplorer
+            services={services.items.map(({ key, title, text }) => ({ key, title, text }))}
+            tools={toolRail}
+            toolsLabel={services.toolsLabel}
+            hint={services.hint}
+            usedIn={services.usedIn}
+          />
+        </Reveal>
       </div>
     </section>
   );

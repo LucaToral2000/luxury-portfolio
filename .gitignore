@@ -42,3 +42,11 @@ next-env.d.ts
 
 # originales y descartes fuera de la web
 /_unused/
+
+# originales del 3D (ZBrush, OBJ, prototipos) y modelos sin cifrar: nunca a git ni a la web
+/3D/
+/_source/3d/
+
+# vídeos originales de los proyectos (pesados; el GitHub no acepta >100 MB): se guardan en disco, no en git
+/_source/work/**/*.mp4
+/_source/services/*.mp4

@@ -1,76 +1,209 @@
-import Image from "next/image";
-import heroRing from "@/assets/images/hero-ring.webp";
-import MagneticButton from "@/components/MagneticButton";
-import Parallax from "@/components/Parallax";
-import { dict } from "@/content/en";
+import AmbientVideo from "@/components/AmbientVideo";
+import heroAmbientPoster from "@/assets/images/hero-ambient-poster.webp";
+import Image, { getImageProps } from "next/image";
+import viewerPosterWide from "@/assets/images/hero-viewer-wide.webp";
+import viewerPoster from "@/assets/images/hero-viewer.webp";
+import SplitText from "@/components/SplitText";
+import HeroViewer from "@/components/viewer/HeroViewer";
+import { getDict } from "@/lib/i18n";
+
+/**
+ * LAYOUT "centered" = prueba del 08-12-2026 (referencia AxiomAI): nombre del estudio centrado, el titular de LinkedIn y
+ * debajo el visor en una tarjeta 16:9 cuyo ancho depende del alto de la pantalla, para que se vea casi entero en la
+ * primera vista (en móvil, tarjeta casi cuadrada como antes). Sin botón: el CTA está en la barra.
+ * LAYOUT "split"    = portada del 07-12-2026 (texto a la izquierda, visor a la derecha).
+ */
+const LAYOUT: "centered" | "split" = "centered";
 
 export default function Hero() {
-  const { hero } = dict;
+  return LAYOUT === "centered" ? <HeroCentered /> : <HeroSplit />;
+}
+
+function HeroCentered() {
+  const { hero } = getDict();
+  // Póster con dirección de arte: ancho (16:9) desde md, cuadrado en móvil. Cada uno coincide con el encuadre del visor
+  // en su formato (el visor fija el campo vertical en formatos anchos), así el fundido póster → 3D no salta.
+  const common = {
+    alt: hero.viewerAlt,
+    fill: true,
+    sizes: "(min-width: 768px) min(1500px, 80vw), 92vw",
+  } as const;
+  const { props: wide } = getImageProps({
+    ...common,
+    src: viewerPosterWide,
+    fetchPriority: "high",
+  });
+  const { props: square } = getImageProps({
+    ...common,
+    src: viewerPoster,
+    fetchPriority: "high",
+  });
 
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden px-5 pb-16 pt-28 sm:px-8 md:px-20 md:pb-0 md:pt-0">
-      {/* Glows: grandes y animados en escritorio, ligeros en móvil */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-white/[0.06] blur-[100px] md:-right-[200px] md:-top-[300px] md:h-[900px] md:w-[900px] md:animate-pulse md:bg-white/5 md:blur-[220px]" />
-        <div className="absolute -bottom-[400px] -left-[200px] hidden h-[700px] w-[700px] rounded-full bg-white/[0.03] blur-[200px] md:block" />
+    <section className="relative overflow-hidden px-4 pb-16 pt-28 sm:px-6 md:px-8 md:pb-20 md:pt-32 lg:px-12">
+      {/* Fondo: taller de joyería en penumbra (Pexels, ver _source/hero/VIDEO-LICENSE.md), muy oscurecido como el de
+          Services. Se carga después del load para no retrasar el póster del visor (LCP). */}
+      <AmbientVideo
+        src="/video/hero/hero-ambient.mp4"
+        poster={heroAmbientPoster}
+        afterLoad
+        className="opacity-45 saturate-[0.8] md:opacity-55"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.6)_35%,rgba(0,0,0,0.78)_75%,#000_100%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-[-420px] h-[900px] w-[900px] -translate-x-1/2 rounded-full bg-white/[0.045] blur-[200px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1500px] text-center">
+        <h1 className="intro font-serif text-[clamp(2.75rem,5vw,4.5rem)] font-normal leading-[0.95] tracking-[-0.01em]">
+          <SplitText text={hero.brand} step={110} />
+        </h1>
+        <p
+          className="intro-item mx-auto mt-4 text-lg text-neutral-100 md:mt-5 md:text-xl md:font-light"
+          style={{ "--intro-delay": "600ms" } as React.CSSProperties}
+        >
+          {hero.lead}
+        </p>
+        <ul
+          className="intro-item mx-auto mt-3 flex flex-col items-center gap-1 text-sm text-neutral-400 md:mt-4 xl:flex-row xl:justify-center xl:gap-0"
+          style={{ "--intro-delay": "750ms" } as React.CSSProperties}
+        >
+          {hero.leadDetails.map((d, i) => (
+            <li key={d} className="xl:flex xl:items-center">
+              {i > 0 && <span aria-hidden className="mx-4 hidden h-3 w-px bg-white/25 xl:inline-block" />}
+              {d}
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1500px]">
-        <div className="grid items-center gap-6 md:grid-cols-2 md:gap-0">
-          <div className="animate-fade-in">
-            <p className="mb-6 text-[10px] uppercase tracking-[0.4em] text-neutral-400 sm:text-xs sm:tracking-[0.45em] md:mb-8">
+      {/* VISOR 3D: tarjeta marfil a todo el ancho del contenedor */}
+      <div
+        className="intro-media relative z-10 mx-auto mt-10 aspect-[16/15] w-full max-w-[1500px] overflow-hidden rounded-[1.75rem] bg-ivory md:mt-9 md:aspect-[16/9] md:w-[min(100%,max(34rem,calc((100svh-22rem)*16/9)))]"
+        style={{ "--intro-delay": "400ms" } as React.CSSProperties}
+      >
+        <div className="absolute inset-0 [filter:sepia(0.05)_brightness(0.985)]">
+          <picture>
+            <source
+              media="(min-width: 768px)"
+              srcSet={wide.srcSet}
+              sizes={wide.sizes}
+            />
+            <img {...square} alt={hero.viewerAlt} className="object-cover" />
+          </picture>
+          <HeroViewer
+            hint={hero.viewerNote}
+            zoomIn={hero.viewerZoomIn}
+            zoomOut={hero.viewerZoomOut}
+          />
+        </div>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/[0.05]"
+        />
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Portada (versión final acordada con Luca el 07-12-2026): línea de ciudad en versalitas, titular serif en dos líneas
+ * (la segunda en cursiva), frase de apoyo, indicador "01 Explore" y el visor 3D en una tarjeta marfil.
+ * Sin botones: el CTA de contacto vive en la barra de navegación.
+ */
+function HeroSplit() {
+  const { hero } = getDict();
+
+  return (
+    <section className="relative flex min-h-[92svh] flex-col overflow-hidden px-5 pt-28 sm:px-8 md:px-12 md:pt-32 lg:px-20">
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-white/[0.05] blur-[100px] md:-right-[200px] md:-top-[300px] md:h-[900px] md:w-[900px] md:bg-white/[0.04] md:blur-[220px]" />
+      </div>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[1500px] flex-1 items-center pb-14">
+        <div className="grid w-full items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <div className="max-w-[600px]">
+            <p
+              className="intro-item flex items-center gap-5 text-[11px] uppercase tracking-[0.32em] text-neutral-200 md:text-xs"
+              style={{ "--intro-delay": "150ms" } as React.CSSProperties}
+            >
+              <span aria-hidden className="h-px w-8 bg-white/45" />
               {hero.eyebrow}
             </p>
 
-            <h1 className="mb-8 text-[clamp(4rem,19vw,8rem)] font-extralight leading-[0.9] tracking-tight md:mb-10">
-              {hero.firstName}
+            <h1 className="intro mt-8 font-serif text-[clamp(3rem,5.6vw,6.25rem)] font-normal leading-[1.02] tracking-[-0.01em] md:mt-12">
+              <SplitText text={hero.title.line1} step={90} />
               <br />
-              {hero.lastName}
+              <em className="italic">
+                <SplitText text={hero.title.line2} step={90} />
+              </em>
             </h1>
 
-            <p className="mb-6 max-w-[560px] text-lg leading-relaxed text-neutral-300 md:text-xl">{hero.lead}</p>
+            <p
+              className="intro-item mt-8 max-w-[29rem] text-lg leading-relaxed text-neutral-300 md:mt-10 md:text-xl md:leading-[1.55]"
+              style={{ "--intro-delay": "900ms" } as React.CSSProperties}
+            >
+              {hero.text}
+            </p>
 
-            <p className="mb-10 text-xs uppercase tracking-[0.25em] text-neutral-400 md:mb-14">{hero.current}</p>
-
-            <div className="flex flex-wrap gap-4 sm:gap-6">
-              <MagneticButton>
-                <a
-                  href={hero.primaryCta.href}
-                  className="inline-flex min-h-12 items-center rounded-full border border-white/20 px-7 text-sm tracking-wide transition duration-500 hover:border-white/50 sm:px-8"
-                >
-                  {hero.primaryCta.label}
-                </a>
-              </MagneticButton>
-              <MagneticButton>
-                <a
-                  href={hero.secondaryCta.href}
-                  className="inline-flex min-h-12 items-center rounded-full bg-white px-7 text-sm tracking-wide text-black transition duration-500 hover:bg-neutral-200 sm:px-8"
-                >
-                  {hero.secondaryCta.label}
-                </a>
-              </MagneticButton>
-            </div>
+            {/* Indicador de sección: línea vertical (mitad superior encendida) + "01 Explore" */}
+            <a
+              href={hero.explore.href}
+              className="intro-item group relative mt-10 flex h-[78px] items-start gap-9 pl-5 pt-[18px] text-base text-neutral-100 md:mt-16"
+              style={{ "--intro-delay": "1150ms" } as React.CSSProperties}
+            >
+              <span
+                aria-hidden
+                className="absolute left-0 top-0 h-full w-px bg-white/20"
+              />
+              <span
+                aria-hidden
+                className="hero-scroll absolute left-0 top-0 h-1/2 w-px bg-white/90"
+              />
+              <span className="text-sm tabular-nums tracking-[0.12em] text-neutral-300">
+                {hero.explore.index}
+              </span>
+              <span className="transition-colors duration-500 group-hover:text-white">
+                {hero.explore.label}
+              </span>
+            </a>
           </div>
 
-          <div className="relative flex items-center justify-center">
-            <div aria-hidden className="absolute h-[280px] w-[280px] rounded-full bg-white/10 opacity-30 blur-[90px] md:h-[500px] md:w-[500px] md:blur-[140px]" />
-            <Parallax speed={-0.08} className="w-full">
+          {/*
+            VISOR 3D (v8): el póster es una captura del propio visor (LCP); el visor carga después y aparece encima.
+            Código en components/viewer/, assets cifrados en public/3d/h/. Tono marfil con un filtro muy suave.
+          */}
+          <div
+            className="intro-media relative mx-auto aspect-[16/15] w-full max-w-[760px] overflow-hidden rounded-[1.75rem] bg-ivory"
+            style={{ "--intro-delay": "300ms" } as React.CSSProperties}
+          >
+            <div className="absolute inset-0 scale-[1.12] [filter:sepia(0.05)_brightness(0.985)]">
               <Image
-                src={heroRing}
-                alt={hero.imageAlt}
+                src={viewerPoster}
+                alt={hero.viewerAlt}
+                fill
                 preload
                 fetchPriority="high"
-                quality={90}
-                sizes="(min-width: 768px) 700px, 80vw"
-                className="relative z-10 mx-auto w-[78%] max-w-[700px] animate-hero-float object-contain md:w-full md:translate-x-10 md:translate-y-24"
+                sizes="(min-width: 1024px) 48vw, 92vw"
+                placeholder="blur"
+                className="object-cover"
               />
-            </Parallax>
+              <HeroViewer
+                hint={hero.viewerNote}
+                zoomIn={hero.viewerZoomIn}
+                zoomOut={hero.viewerZoomOut}
+              />
+            </div>
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/[0.05]"
+            />
           </div>
         </div>
-      </div>
-
-      <div aria-hidden className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 md:block">
-        <div className="h-20 w-px bg-gradient-to-b from-white/0 via-white/40 to-white/0" />
       </div>
     </section>
   );

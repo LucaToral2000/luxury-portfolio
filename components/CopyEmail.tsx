@@ -1,14 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { decodeEmail } from "@/components/EmailLink";
+import { track } from "@/lib/track";
 
-export default function CopyEmail({ email, label, done }: { email: string; label: string; done: string }) {
+export default function CopyEmail({ code, label, done }: { code: string; label: string; done: string }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
+    const email = decodeEmail(code);
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
+      track("copy_email");
       setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = `mailto:${email}`;

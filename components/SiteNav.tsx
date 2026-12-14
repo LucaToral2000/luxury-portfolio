@@ -1,6 +1,26 @@
 import Navbar from "@/components/Navbar";
-import { dict } from "@/content/en";
+import type { Dictionary } from "@/content/types";
+import { encodeEmail } from "@/lib/email";
+import { getDict, localePath, locales } from "@/lib/i18n";
 
-export default function SiteNav() {
-  return <Navbar nav={dict.nav} email={dict.site.email} />;
+/** Barra superior. `path` = la página actual sin idioma ("/", "/visuals"), para que las banderas lleven a la misma página. */
+export default function SiteNav({ path, nav }: { path: string; nav?: Dictionary["nav"] }) {
+  const d = getDict();
+  const languages = {
+    label: d.ui.language,
+    current: d.lang,
+    items: locales.map((code) => ({
+      code,
+      href: localePath(code, path),
+      label: code === "en" ? d.ui.english : d.ui.spanish,
+    })),
+  };
+  return (
+    <Navbar
+      nav={nav ?? d.nav}
+      homeHref={localePath(d.lang, "/")}
+      languages={languages}
+      emailCode={encodeEmail(d.site.email)}
+    />
+  );
 }

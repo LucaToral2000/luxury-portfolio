@@ -14,7 +14,7 @@ const toSource = {
     "process-1.png", "process-2.png", "process-3.png", "process-4.png",
   ],
 };
-const keepInPublic = new Set(["public/images/grain.png", "public/og-image.jpg"]);
+const keepInPublic = new Set(["public/images/grain.png", "public/og-image.jpg", "public/.well-known/security.txt"]);
 
 async function move(from, to) {
   if (!existsSync(from)) return;

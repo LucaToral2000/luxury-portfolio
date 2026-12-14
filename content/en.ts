@@ -1,196 +1,385 @@
 import type { Dictionary } from "./types";
 import { archiveItems } from "./archive";
+import conceptDrawing from "@/assets/images/halo-of1-concept.webp";
+import campaignRender from "@/assets/images/halo-of3-campaign.webp";
+import packshot from "@/assets/images/halo-of4-packshot.webp";
+import campaignBlue from "@/assets/images/halo-of3-campaign-blue.webp";
+import campaignRose from "@/assets/images/halo-of3-campaign-rose.webp";
 
-import luxury1 from "@/assets/images/luxury-1-main.webp";
-import luxury1Detail from "@/assets/images/luxury-1-product.webp";
-import luxury2 from "@/assets/images/luxury-2-main.webp";
-import luxury2Detail from "@/assets/images/luxury-2-product.webp";
-import fashion1 from "@/assets/images/fashion-1-main.webp";
-import fashion1Detail from "@/assets/images/fashion-1-product.webp";
-import fashion2 from "@/assets/images/fashion-2-main.webp";
-import fashion2Detail from "@/assets/images/fashion-2-product.webp";
-import process1 from "@/assets/images/process-1.webp";
-import process2 from "@/assets/images/process-2.webp";
-import process3 from "@/assets/images/process-3.webp";
-import process4 from "@/assets/images/process-4.webp";
-
-// Todo el texto visible de la web vive aquí.
-// Para añadir otro idioma: copiar este archivo como es.ts, traducir los textos y montar app/[lang] (ver CLAUDE.md).
+// Todo el texto visible de la web (inglés) vive aquí. La versión en español está en es.ts:
+// cualquier texto que cambie aquí hay que cambiarlo también allí (TypeScript avisa si falta una clave).
 
 const email = "lucatoraldesign@gmail.com";
+const linkedin = "https://www.linkedin.com/in/lucatoral/";
 
 export const en: Dictionary = {
+  lang: "en",
+  ui: { language: "Language", english: "English", spanish: "Español", skip: "Skip to content" },
   site: {
     name: "Luca Toral",
     url: "https://www.lucatoral.com",
-    title: "Luca Toral | 3D Jewelry & Product Designer",
+    title: "Freelance Jewelry CAD Designer & 3D Product Developer | Luca Toral",
     description:
-      "Barcelona-based 3D jewelry and product designer: production-ready CAD, real-time 3D and luxury visualization for brands such as Pandora and Two Jeys.",
-    shortDescription: "Production-ready jewelry CAD, real-time 3D and luxury visualization.",
+      "Production-ready jewelry CAD, brass and silver samples from a Barcelona workshop, and CGI renders, video and real-time 3D from the same file. For brands, manufacturers and studios.",
+    shortDescription: "Production-ready jewelry CAD, metal samples and product visuals for brands.",
     locale: "en_US",
     email,
     location: "Barcelona, Spain",
     social: {
-      linkedin: "https://www.linkedin.com/in/luca-toral-1735951b7/",
-      upwork: "https://www.upwork.com/freelancers/~01f4086dd29775cc64",
-      // instagram: "https://www.instagram.com/<usuario>/",  ← añadir aquí y aparecerá en Contacto
+      linkedin,
+      // instagram: "https://www.instagram.com/<usuario>/",  ← añadir aquí y aparecerá en Contacto y en el JSON-LD
     },
   },
 
   nav: {
     links: [
-      { label: "Works", href: "/#works" },
       { label: "Services", href: "/#services" },
-      { label: "About", href: "/#about" },
-      { label: "Archive", href: "/archive" },
+      { label: "Work", href: "/#work" },
+      { label: "Process", href: "/#process" },
+      { label: "About", href: "/about" },
     ],
-    cta: { label: "Contact", href: "/#contact" },
+    cta: { label: "Book a call", href: "/#book" },
     menuOpen: "Open menu",
     menuClose: "Close menu",
-    home: "Luca Toral — home",
+    home: "Luca Toral, home",
   },
 
   hero: {
-    eyebrow: "3D Jewelry & Product Designer · Barcelona",
-    firstName: "Luca",
-    lastName: "Toral",
-    lead: "Production-ready jewelry CAD, real-time 3D and luxury visualization — from first sketch to cast piece.",
-    current: "Senior 3D Designer for Pandora · 3D Lead at Two Jeys",
-    primaryCta: { label: "Selected Works", href: "/#works" },
-    secondaryCta: { label: "Start a project", href: "/#contact" },
-    imageAlt: "Gold eternity ring set with oval and marquise diamonds",
+    eyebrow: "Barcelona · Jewellery design",
+    title: { line1: "Jewellery design", line2: "& development." },
+    text: "Design, 3D development and production support for brands and manufacturers.",
+    brand: "LT Design",
+    lead: "3D Jewelry CAD & Product Developer",
+    leadDetails: [
+      "Production-ready CAD · Metal samples in Barcelona · CGI renders & video",
+      "Pandora · Two Jeys · D’Or Joiers",
+      "500+ products developed",
+    ],
+    explore: { index: "01", label: "Explore", href: "/#services" },
+    viewerNote: "Drag to rotate",
+    viewerZoomIn: "Zoom in",
+    viewerZoomOut: "Zoom out",
+    viewerAlt: "Yellow gold halo ring with an oval centre diamond, rendered in real time",
   },
 
-  works: {
-    eyebrow: "Portfolio",
-    title: "Selected Works",
-    touchHintShow: "Tap to see the piece",
-    touchHintHide: "Tap to go back",
-    groups: [
+  brands: {
+    label: "Brands I have worked with",
+    items: [
+      { name: "Pandora", logo: "/images/brands/pandora.svg", height: 64 },
+      { name: "Two Jeys", logo: "/images/brands/twojeys.png", height: 40 },
+      { name: "D'Or Joiers", logo: "/images/brands/dorjoiers.svg", height: 64 },
+      { name: "Scuffers", logo: "/images/brands/scuffers.svg", height: 42 },
+      { name: "Gold Dealers", logo: "/images/brands/golddealers.png", height: 54 },
+      { name: "Eme Studios", logo: "/images/brands/emestudios.svg", height: 34 },
+      { name: "Cas Deia", logo: "/images/brands/casdeia.png", height: 46 },
+      { name: "Misui", logo: "/images/brands/misui.png", height: 38 },
+      { name: "Cold Culture", logo: "/images/brands/coldculture.png", height: 30 },
+    ],
+  },
+
+  oneFile: {
+    title: "One file, every use",
+    nextImage: "Next image",
+    text: "The model I build for casting is the same one that becomes your campaign image and your product page. Nothing is rebuilt, so what you sell matches what gets made.",
+    stages: [
       {
-        title: "Luxury Visualization",
-        items: [
-          {
-            id: "pave-wave",
-            title: "Pavé Wave Ring",
-            subtitle: "Campaign & packshot render",
-            image: luxury1,
-            imageAlt: "Gold wave ring with black and white pavé resting on purple velvet",
-            detail: luxury1Detail,
-            detailAlt: "Studio packshot of the gold pavé wave ring on a white background",
-          },
-          {
-            id: "filigree-cross",
-            title: "Filigree Cross Ring",
-            subtitle: "Campaign & packshot render",
-            image: luxury2,
-            imageAlt: "Gold filigree cross ring with baguette diamonds on purple velvet",
-            detail: luxury2Detail,
-            detailAlt: "Studio packshot of the gold filigree cross ring on a white background",
-          },
+        title: "Concept",
+        text: "Moodboard, references and proportions agreed before modeling starts.",
+        image: conceptDrawing,
+        imageAlt: "Line drawings of the halo ring: perspective, top, front and side views",
+      },
+      {
+        title: "Production CAD",
+        text: "Wall thickness, settings and tolerances checked for your caster.",
+        // imagen pendiente: Luca la va a cambiar (9-12-2026)
+      },
+      {
+        title: "Campaign render",
+        text: "Lit and styled for launches and social.",
+        image: campaignRender,
+        imageAlt: "Halo ring in yellow gold on a burgundy silk wave, campaign render",
+        gallery: [
+          { image: campaignBlue, imageAlt: "Halo ring in yellow gold on navy satin, campaign render" },
+          { image: campaignRose, imageAlt: "Halo ring in yellow gold on a rose quartz stone, campaign render" },
         ],
       },
       {
-        title: "Fashion Oriented",
-        items: [
-          {
-            id: "barcelona-2026",
-            title: "Barcelona Concert 2026",
-            subtitle: "Ring worn by Bad Bunny · Two Jeys",
-            image: fashion1,
-            imageAlt: "Bad Bunny performing on stage in Barcelona wearing the ring",
-            detail: fashion1Detail,
-            detailAlt: "Render of the silver signet ring with star engravings",
-            },
-          {
-            id: "gq-2026",
-            title: "GQ Men of the Year 2026",
-            subtitle: "Signet ring · Two Jeys × GQ",
-            image: fashion2,
-            imageAlt: "The GQ Men of the Year ring being presented at the 2026 gala",
-            detail: fashion2Detail,
-            detailAlt: "Render of the silver GQ signet ring with engraved stars",
-          },
-        ],
+        title: "E-commerce packshot",
+        text: "A clean studio image for the product page.",
+        image: packshot,
+        imageAlt: "Halo ring in yellow gold with an oval diamond on white, e-commerce packshot",
       },
     ],
   },
 
-  archiveTeaser: {
-    number: "500+",
-    titleTop: "Product",
-    titleBottom: "Developments",
-    text: "Fashion jewelry, bespoke commissions and luxury product development for brands across Europe.",
-    note: `${archiveItems.length} selected pieces`,
-    cta: "Explore Archive",
-  },
-
   services: {
-    eyebrow: "Services",
-    title: "End-to-End Jewelry Development",
-    text: "From concept to production-ready execution — creative direction, technical precision and premium visual presentation for one-off handcrafted pieces and scalable collections.",
-    availability: "Available for selected freelance collaborations",
+    title: "Services",
+    text: "Pick one or combine them. Every project starts with a short brief and a quote.",
+    toolsLabel: "Software & equipment",
+    hint: "Select a service or a tool to see how they connect.",
+    usedIn: "Used in",
     items: [
       {
-        number: "01",
-        title: "Concept & Design Development",
-        text: "Creative ideation and jewelry design for unique handcrafted pieces and scalable collections.",
-        image: process1,
-        imageAlt: "Technical line drawing of an ornate ring with a large centre stone",
+        key: "design",
+        title: "Design and collection development",
+        text: "From an idea or a moodboard to a coherent collection that can actually be produced.",
       },
       {
-        number: "02",
-        title: "CAD & Technical Execution",
-        text: "Precision 3D CAD built for real manufacturing: tolerances, settings and production-ready detailing.",
-        image: process2,
-        imageAlt: "CAD software interface showing a gold halo ring model",
+        key: "cad",
+        title: "Production CAD",
+        text: "Casting-ready models with wall thickness, settings, stone seats and tolerances checked for your workshop or factory.",
       },
       {
-        number: "03",
-        title: "Production Support",
-        text: "Hands-on collaboration with workshop partners through prototyping, casting and finishing.",
-        image: process3,
-        imageAlt: "Gold halo ring with an oval diamond on purple velvet",
+        key: "prototyping",
+        title: "Prototyping and metal samples",
+        text: "Resin prints and brass or silver samples made in my Barcelona workshop, so you approve a real piece, not a render.",
       },
       {
-        number: "04",
-        title: "Visualization & Real-time 3D",
-        text: "High-end rendering and cinematic presentation for campaigns, plus optimized real-time assets for e-commerce and configurators.",
-        image: process4,
-        imageAlt: "Studio render of a gold halo ring with an oval diamond",
+        key: "visuals",
+        title: "Visuals for launch",
+        text: "Packshots, product video and 3D viewers for your website, made from the production model of the piece.",
       },
+    ],
+  },
+
+  work: {
+    title: "Examples of my work",
+    text: "A sample across the services: design, production CAD, samples and visuals. Much of my work can't be shown, so this is only a small part of it.",
+    // Orden = orden en la web (doce tarjetas en una sola rejilla). Medios en content/work-media.ts
+    projects: [
+      { id: "silvercoast", title: "Bad Bunny" },
+      { id: "gq", title: "GQ Men of the Year" },
+      { id: "gold-dealers", title: "Gold Dealers" },
+      { id: "estrella-damm", title: "Estrella Damm" },
+      { id: "kid-laroi", title: "The Kid LAROI" },
+      { id: "eme-studios", title: "Eme Studios" },
+      { id: "misui", title: "Misui" },
+      { id: "cas-deia", title: "Cas Deià" },
+      { id: "velada", title: "La Velada del Año" },
+      { id: "lighters", title: "Lighter cases" },
+      { id: "gold-dealers-custom", title: "Gold Dealers Custom" },
+      { id: "scuffers", title: "Scuffers" },
+    ],
+    galleryLabel: "Project gallery",
+    next: "Next",
+  },
+
+  emerging: {
+    tabsLabel: "Offers",
+    collection: {
+      tab: "Launch your collection",
+      eyebrow: "Collection development",
+      title: "Launch your collection.",
+      text: "From the first idea to production-ready jewellery. I work with emerging and established brands on design, CAD and sample development.",
+      note: "Available for individual commissions and full collection projects.",
+      capabilities: ["Design and collection development", "Production CAD", "Samples and prototyping", "Production development"],
+      cta: "Discuss your project",
+      imageAlt: "Gold ring with a twisted band set with black and white stones",
+    },
+    viewer: {
+      tab: "Interactive 3D",
+      eyebrow: "Interactive 3D",
+      title: "Your jewellery. In 3D.",
+      text: "An interactive 3D viewer for jewellery brands, integrated into your existing online store.",
+      note: "Provide your own 3D models or have them prepared with me. I'll take care of adapting the viewer and integrating it into your website.",
+      send: "Send me one of your 3D files and I'll show you how your piece would look in the viewer.",
+      cta: "Send me a 3D model",
+      prev: "Previous piece",
+      next: "Next piece",
+    },
+  },
+
+  process: {
+    title: "Working together",
+    text: "Clear quotes and measured progress, so you always know what comes next.",
+    steps: [
+      { title: "Brief", text: "Send a sketch, references, an existing file or just the idea. NDA signed on request before you share anything." },
+      { title: "Quote in 24 h", text: "A quote per piece or per collection, with timeline and deliverables agreed up front." },
+      { title: "Model and review", text: "Progress renders and measurements at each stage, with review rounds until the design is approved." },
+      { title: "Delivery", text: "Production files in the format you need, samples or visuals. Full rights to the design are yours." },
     ],
   },
 
   about: {
+    metaTitle: "About Luca Toral, 3D jewelry CAD and product developer",
+    metaDescription:
+      "Luca Toral, 3D jewelry CAD and product developer in Barcelona. Design, production CAD, metal samples and visuals for brands, manufacturers and creative teams worldwide.",
+    back: "Back to home",
     eyebrow: "About",
-    title: "3D Jewelry Designer",
+    name: "Luca Toral",
+    role: "3D jewelry CAD and product developer, Barcelona",
     paragraphs: [
-      "Hi, I’m Luca Toral, a 3D jewelry and product designer specialized in jewelry CAD, rendering, real-time 3D and design for manufacturing.",
-      "I currently work as Senior 3D Designer for Pandora, creating real-time 3D assets and production pipelines, and lead the 3D department at Two Jeys in Barcelona, with projects such as the ring Bad Bunny wore at his Barcelona concert and the GQ Men of the Year 2026 ring.",
-      "Before that I developed high-end CAD at D’Or Joiers, where Tiffany & Co. was the principal client, and I have collaborated with fashion and luxury brands such as Scuffers, Cold Culture, Misui and Eme Studios.",
-      "I studied VR & AR, completed a Master’s Degree in 3D Arts at CEV and specialized in 3D jewelry design at Gravotech. Bench experience in cutting, finishing and polishing keeps every design manufacturable.",
+      "I develop jewelry from the first idea to a piece that is ready to produce, covering steps that usually get split between several people: design, production CAD, samples and visuals.",
+      "I work B2B with brands, manufacturers and creative teams worldwide. I work on Pandora's 3D pipeline as Senior 3D Designer and collaborate with the 3D department at Two Jeys. Before that I developed high-end CAD at D'Or Joiers, where Tiffany & Co. was the principal client.",
+    ],
+    facts: [
+      { value: "500+", label: "products developed" },
+      { value: "10+", label: "brands, from high jewelry to fashion" },
     ],
     portraitAlt: "Portrait of Luca Toral",
+    strengths: {
+      title: "What I bring",
+      items: [
+        {
+          title: "Design and production in one head",
+          text: "I have worked at the bench, cutting, finishing and polishing, and I make brass and silver samples in my own workshop. I model knowing what happens at the caster, so pieces come out of casting with minimal rework.",
+        },
+        {
+          title: "From high jewelry to mass production",
+          text: "High-end CAD for Tiffany & Co. at D'Or Joiers, and more than 500 products developed for fast-moving fashion brands.",
+        },
+        {
+          title: "One file, every use",
+          text: "The same model becomes the production file, the web asset and the campaign visuals. Nothing gets rebuilt, and what you sell matches what you show.",
+        },
+        {
+          title: "Pipelines, not just pieces",
+          text: "I build automated workflows in Blender and Python to process large catalogues with consistent quality.",
+        },
+      ],
+    },
+    experience: {
+      title: "Experience",
+      items: [
+        { period: "2026 – now", role: "Senior 3D Designer", company: "Pandora", text: "3D pipeline for Pandora's products." },
+        {
+          period: "2025 – now",
+          role: "3D jewelry designer and product developer",
+          company: "Two Jeys · freelance",
+          text: "Pieces and collections in brass and silver, from design and CAD to renders, with the brand's creative and production teams.",
+        },
+        {
+          period: "2024 – 2025",
+          role: "3D jewelry designer",
+          company: "D'Or Joiers",
+          text: "High-end CAD to luxury manufacturing standards: stone settings, proportions and surface quality. Principal client: Tiffany & Co.",
+        },
+        {
+          period: "2023 – 2026",
+          role: "3D designer and product manager",
+          company: "Gold Dealers · freelance",
+          text: "Custom pieces and collections, made in the brand's Barcelona atelier.",
+        },
+        {
+          period: "2022 – now",
+          role: "Jewelry design, CAD and product development",
+          company: "Independent",
+          text: "Collection design, production CAD, product development and visuals for brands, manufacturers and creative teams.",
+        },
+        { period: "2020 – 2021", role: "3D asset modeller (internship)", company: "Young Souls Studios", text: "3D assets and props for environments and scenes." },
+      ],
+    },
+    workshop: {
+      title: "Workshop and tools",
+      text: "My own workshop in Barcelona: resin printing for prototypes, and brass and silver samples made with my jeweller, so you approve a real piece before production.",
+      toolsLabel: "Software",
+      tools: "3Design, ZBrush, Blender, Python",
+    },
+    training: {
+      title: "Training",
+      items: [
+        { period: "2023 – 2024", title: "ZBrush Master", school: "Idesigner" },
+        { period: "2023", title: "3Design official training, jewelry 3D design", school: "Gravotech" },
+        { period: "2021 – 2022", title: "Master in 3D Arts", school: "CEV, School of Communication, Image and Sound" },
+        { period: "2019 – 2021", title: "Higher diploma in VR and AR", school: "Sant Marc, Barcelona" },
+      ],
+    },
+    languages: { title: "Languages", text: "English and Spanish. Based in Barcelona, working worldwide." },
+    end: {
+      title: "Have a project in mind?",
+      text: "Tell me what you need and I'll reply personally within 24 hours.",
+      cta: { label: "Discuss your project", href: "/#contact" },
+      back: "Back to home",
+    },
+    linkedinCta: "Full profile on LinkedIn",
+  },
+
+  faq: {
+    title: "Frequently asked questions",
+    items: [
+      { q: "Do you sign NDAs?", a: "Yes, before you share any design. Full rights to the design are yours." },
+      {
+        q: "What do I need to send to get a quote?",
+        a: "Sketches, reference images, measurements or an existing file, plus your timeline. A rough idea is enough to start the conversation.",
+      },
+      {
+        q: "Which files will I get?",
+        a: "Whatever your caster, factory or platform needs: STL, OBJ, 3DM, STEP or GLB for the web, plus high-resolution images for renders.",
+      },
+      {
+        q: "Can you make the pieces?",
+        a: "I make resin prototypes and brass or silver samples in my Barcelona workshop. For production runs I prepare the files for your caster or factory.",
+      },
+      {
+        q: "How is a project priced?",
+        a: "You get a quote per piece or per collection within 24 hours of the brief. You approve it before work starts.",
+      },
+      { q: "Do you work with clients outside Spain?", a: "Yes. I work B2B with brands, manufacturers and studios worldwide, in English or Spanish." },
+    ],
+    moreTitle: "Another question?",
+    moreText: "Message me on LinkedIn or by email. I reply personally.",
+    moreCta: "Message me on LinkedIn",
   },
 
   contact: {
-    eyebrow: "Contact",
-    title: "Every exceptional design begins with an exceptional concept.",
-    text: "Tell me about your piece, collection or 3D pipeline.",
-    cta: "Start a project",
-    ctaSubject: "New project — via lucatoral.com",
+    title: "Let's talk about your project",
+    text: "Have a project in mind? Let's discuss what you need and how we can work together.",
+    booking: {
+      title: "Book an introduction call",
+      meta: "20 minutes · Online · By appointment",
+      button: "Choose a time",
+      pending: "Online booking opens soon. In the meantime, send a brief below or write to me directly.",
+    },
+    brief: {
+      title: "Prefer to send details first?",
+      text: "Share a few details about your project and I'll get back to you within 24 hours.",
+    },
+    ndaLabel: "Confidentiality",
+    nda: "NDA on request",
     copy: "Copy email",
     copied: "Copied",
+    emailLabel: "Email",
     locationLabel: "Location",
-    links: [
-      { label: "Email", value: email, href: `mailto:${email}` },
-      { label: "LinkedIn", value: "in/luca-toral", href: "https://www.linkedin.com/in/luca-toral-1735951b7/", external: true },
-      { label: "Upwork", value: "Hire on Upwork", href: "https://www.upwork.com/freelancers/~01f4086dd29775cc64", external: true },
-    ],
+    comingSoon: "Coming soon",
+    links: [{ label: "LinkedIn", value: "in/lucatoral", href: linkedin, external: true }],
+    form: {
+      name: "Name",
+      email: "Work email",
+      brand: "Company / Brand",
+      brandHint: "Optional",
+      type: "What do you need?",
+      choose: "Choose one",
+      types: [
+        { value: "design", label: "Design and collection development" },
+        { value: "cad", label: "Production CAD" },
+        { value: "prototyping", label: "Prototyping and metal samples" },
+        { value: "visuals", label: "Visuals for launch" },
+        { value: "other", label: "Something else" },
+      ],
+      message: "About the project",
+      messageHint: "Pieces, materials, quantities, references or anything else relevant…",
+      files: "Link to files",
+      filesHint: "Google Drive, WeTransfer, Dropbox…",
+      submit: "Send project brief",
+      sending: "Sending…",
+      sent: "Request sent",
+      sentText: "Thanks. I'll get back to you within 24 hours.",
+      fallback: "The form isn't available right now. Please write to me directly at",
+      errorGeneric: "Check the highlighted fields and try again.",
+      privacy: "Your details are only used to reply to this request.",
+    },
   },
 
   footer: {
+    tagline: "3D Jewelry CAD & Product Developer · B2B services worldwide",
+    links: [
+      { label: "Services", href: "/#services" },
+      { label: "Process", href: "/#process" },
+      { label: "About", href: "/about" },
+      { label: "FAQ", href: "/#faq" },
+      { label: "Contact", href: "/#contact" },
+      { label: "LinkedIn", href: linkedin },
+    ],
     rights: "All rights reserved.",
     backToTop: "Back to top",
     cookies: "Cookie settings",
@@ -203,19 +392,19 @@ export const en: Dictionary = {
   },
 
   archive: {
-    metaTitle: "Archive",
+    metaTitle: "Index of work",
     metaDescription:
-      "A selection of jewelry product developments by Luca Toral — fashion jewelry, bespoke commissions and high jewelry for Two Jeys, Gold Dealers, Cold Culture, Scuffers and more.",
-    eyebrow: "Luca Toral",
-    title: "Archive",
-    intro: `${archiveItems.length} selected developments out of 500+, from fashion jewelry to bespoke high jewelry.`,
+      "Jewelry product developments by Luca Toral: fashion jewelry, collections, bespoke commissions and visualization for Two Jeys, Cold Culture, Cas Deia, Scuffers, Gold Dealers and more.",
+    title: "Index",
+    intro: `${archiveItems.length} developments out of 500+, from fashion jewelry to bespoke high jewelry.`,
     all: "All",
     close: "Close",
     previous: "Previous piece",
     next: "Next piece",
     open: "Open",
+    endTitle: "Have a piece in mind?",
+    endCta: "Start a project",
     items: archiveItems,
   },
 };
 
-export const dict = en;
