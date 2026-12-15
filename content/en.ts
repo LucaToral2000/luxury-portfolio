@@ -163,6 +163,7 @@ export const en: Dictionary = {
     ],
     galleryLabel: "Project gallery",
     next: "Next",
+    tapHint: "Tap to explore",
   },
 
   emerging: {

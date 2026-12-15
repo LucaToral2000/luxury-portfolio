@@ -25,7 +25,12 @@ export default function Work() {
       <Reveal as="li" key={p.id} delay={(i % 3) * 120}>
         <Media className="aspect-[4/5] rounded-2xl bg-neutral-900 md:rounded-3xl" delay={(i % 3) * 120 + 80}>
           {media.length ? (
-            <WorkGallery media={media} label={`${work.galleryLabel}: ${p.title}`} next={work.next} />
+            <WorkGallery
+              media={media}
+              label={`${work.galleryLabel}: ${p.title}`}
+              next={work.next}
+              tapHint={i === 0 ? work.tapHint : undefined}
+            />
           ) : (
             <ImagePlaceholder hint={p.title} />
           )}

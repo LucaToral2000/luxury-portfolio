@@ -97,7 +97,8 @@ export type Dictionary = {
     usedIn: string;
     items: Service[];
   };
-  work: { title: string; text: string; projects: WorkProject[]; galleryLabel: string; next: string };
+  /** tapHint: aviso solo en pantallas táctiles sobre la primera tarjeta (las tarjetas son galerías que se tocan). */
+  work: { title: string; text: string; projects: WorkProject[]; galleryLabel: string; next: string; tapHint: string };
   /** Sección de ofertas (antes "Launching your first collection?"): dos ofertas independientes en la misma sección */
   emerging: {
     /** Pestañas (accesibles) para elegir oferta */

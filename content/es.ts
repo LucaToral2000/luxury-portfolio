@@ -162,6 +162,7 @@ export const es: Dictionary = {
     ],
     galleryLabel: "Galería del proyecto",
     next: "Siguiente",
+    tapHint: "Toca para ver más",
   },
 
   emerging: {

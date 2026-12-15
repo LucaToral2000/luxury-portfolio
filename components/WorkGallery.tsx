@@ -13,15 +13,28 @@ import type { WorkMedia } from "@/content/types";
  * - Solo una tarjeta activa a la vez (y por tanto un solo vídeo sonando): evento "work-gallery" en window.
  * - prefers-reduced-motion: no avanza sola; se avanza con clic, toque o Enter.
  * - Los vídeos no se descargan hasta la primera activación (preload="none" hasta entonces).
+ * - tapHint (solo la primera tarjeta): en pantallas táctiles, una píldora discreta "Tap to explore" con un pulso suave;
+ *   desaparece en cuanto se toca cualquier tarjeta. En escritorio no se muestra (el hover ya lo descubre).
  */
 const IMAGE_MS = 2600;
 
-export default function WorkGallery({ media, label, next }: { media: WorkMedia[]; label: string; next: string }) {
+export default function WorkGallery({
+  media,
+  label,
+  next,
+  tapHint,
+}: {
+  media: WorkMedia[];
+  label: string;
+  next: string;
+  tapHint?: string;
+}) {
   const id = useId();
   const [active, setActive] = useState(false);
   const [index, setIndex] = useState(0);
   const [touched, setTouched] = useState(false); // ya se activó alguna vez: los vídeos pueden cargar
   const [playing, setPlaying] = useState<number | null>(null); // vídeo que ya tiene imagen (para fundir el póster)
+  const [hintGone, setHintGone] = useState(false); // ya se tocó alguna tarjeta: el aviso sobra
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const reduced = useRef(false);
   const n = media.length;
@@ -42,6 +55,7 @@ export default function WorkGallery({ media, label, next }: { media: WorkMedia[]
   useEffect(() => {
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const onOther = (e: Event) => {
+      setHintGone(true);
       if ((e as CustomEvent<string>).detail !== id) deactivate();
     };
     window.addEventListener("work-gallery", onOther);
@@ -177,6 +191,21 @@ export default function WorkGallery({ media, label, next }: { media: WorkMedia[]
           {media.map((_, i) => (
             <span key={i} className={`h-px flex-1 transition-colors duration-700 ${i === index ? "bg-white/90" : "bg-white/30"}`} />
           ))}
+        </div>
+      )}
+      {/* Aviso táctil (primera tarjeta): oculto con ratón (hover) y tras el primer toque */}
+      {many && tapHint && (
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute inset-x-0 bottom-4 hidden justify-center transition-opacity duration-700 [@media(hover:none)]:flex ${hintGone || active ? "opacity-0" : "opacity-100"}`}
+        >
+          <span className="flex items-center gap-2 rounded-full border border-white/15 bg-black/45 py-1.5 pl-2 pr-3 text-[11px] font-light tracking-wide text-white/85 backdrop-blur-md">
+            <span className="relative grid h-3 w-3 place-items-center">
+              <span className="tap-ping absolute inset-0 rounded-full border border-white/60" />
+              <span className="h-1.5 w-1.5 rounded-full bg-white/90" />
+            </span>
+            {tapHint}
+          </span>
         </div>
       )}
       {many && <span className="sr-only">{next}</span>}
