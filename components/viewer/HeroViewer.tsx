@@ -25,7 +25,17 @@ function webglOk() {
  * el visor se descarga después de que la página haya cargado y en un momento libre del navegador, y aparece con un
  * fundido cuando ya tiene el primer fotograma. Sin WebGL2, con ahorro de datos o con reduced-motion se queda el póster.
  */
-export default function HeroViewer({ hint, zoomIn, zoomOut }: { hint: string; zoomIn: string; zoomOut: string }) {
+export default function HeroViewer({
+  hint,
+  hintTouch,
+  zoomIn,
+  zoomOut,
+}: {
+  hint: string;
+  hintTouch: string;
+  zoomIn: string;
+  zoomOut: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const api = useRef<{ zoomBy: (f: number) => void } | null>(null);
   const [ready, setReady] = useState(false);
@@ -53,7 +63,8 @@ export default function HeroViewer({ hint, zoomIn, zoomOut }: { hint: string; zo
         viewer = await start(el, {
           assets: ASSETS,
           key: k(),
-          interactive: !coarse,
+          // También en táctil (15-12-2026): giro con gesto horizontal; el vertical sigue bajando la página.
+          interactive: true,
           maxPixelRatio: coarse ? 1.5 : 2,
           onFirstFrame: () => {
             if (cancelled) return;
@@ -120,9 +131,9 @@ export default function HeroViewer({ hint, zoomIn, zoomOut }: { hint: string; zo
       >
         <span className="viewer-loading absolute inset-y-0 left-0 w-1/3 bg-gold" />
       </div>
-      {ready && !touch && (
-        <p className="pointer-events-none absolute bottom-[9%] left-1/2 -translate-x-1/2 animate-fade-in rounded-full bg-black/5 px-4 py-2 text-xs text-neutral-500">
-          {hint}
+      {ready && (
+        <p className="pointer-events-none absolute bottom-[9%] left-1/2 -translate-x-1/2 animate-fade-in whitespace-nowrap rounded-full bg-black/5 px-4 py-2 text-xs text-neutral-500">
+          {touch ? hintTouch : hint}
         </p>
       )}
       {ready && (

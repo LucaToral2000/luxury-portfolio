@@ -161,17 +161,17 @@ export default function OneFileBackdrop({ stages, title, text, nextImage }: Prop
                     list.map((img, j) => {
                       const sub = list.length === 1 ? "active" : j === shot[i] ? "active" : i === active && j === prevShot ? "prev" : "idle";
                       const bd = BACKDROPS.get(img.image.src);
-                      const eager = i === DEFAULT_STAGE && j === 0;
                       return (
                         <div key={j} data-state={sub} className="of-shot absolute inset-0">
-                          {/* Ancha en escritorio, alta en móvil (la oculta no se descarga: va en lazy y display:none) */}
+                          {/* Ancha en escritorio, alta en móvil (la oculta no se descarga: va en lazy y display:none). Antes la primera
+                              ancha iba en eager: React la precargaba en <head> (también en móvil) y competía con el LCP (auditoría 15-12-2026). */}
                           <Image
                             src={bd?.wide ?? img.image}
                             alt={img.imageAlt}
                             fill
                             sizes="100vw"
                             placeholder="blur"
-                            loading={eager ? "eager" : "lazy"}
+                            loading="lazy"
                             className="hidden object-cover lg:block"
                           />
                           <Image

@@ -54,6 +54,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", allow: "/", disallow: ["/3d/"] },
     ],
     sitemap: `${dict.site.url}/sitemap.xml`,
-    host: dict.site.url,
+    // Sin "host": es una directiva antigua de Yandex que Google ignora (auditoría 15-12-2026); el canonical ya fija www.
   };
 }

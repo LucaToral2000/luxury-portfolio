@@ -36,6 +36,8 @@ function rateLimited(ip: string) {
 }
 
 const text = (v: FormDataEntryValue | null) => (typeof v === "string" ? v.trim() : "");
+// Para el asunto: sin saltos de línea ni caracteres de control (auditoría 15-12-2026).
+const oneLine = (v: string) => v.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
 
 export async function sendBrief(_prev: ContactState, formData: FormData): Promise<ContactState> {
   // Bots: rellenan el campo oculto o envían al instante. Se responde "enviado" sin hacer nada.
@@ -92,7 +94,7 @@ export async function sendBrief(_prev: ContactState, formData: FormData): Promis
         from: process.env.CONTACT_FROM || "lucatoral.com <onboarding@resend.dev>",
         to: [process.env.CONTACT_TO || dict.site.email],
         reply_to: data.email,
-        subject: `New brief: ${typeLabel} — ${data.brand || data.name}`.slice(0, 180),
+        subject: oneLine(`New brief: ${typeLabel} — ${data.brand || data.name}`).slice(0, 180),
         text: body,
       }),
       signal: AbortSignal.timeout(10000),

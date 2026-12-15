@@ -11,13 +11,14 @@ export default function Footer() {
           <p className="mb-1 text-base text-white">{site.name}</p>
           <p>{footer.tagline}</p>
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 md:justify-end">
+        {/* Enlaces con área táctil mínima de 24 px (WCAG 2.2, auditoría 15-12-2026); gap-y-1 compensa el alto extra. */}
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-1 md:justify-end">
           {footer.links.map((l) => (
             <a
               key={l.label}
               href={l.href}
               {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="transition-colors hover:text-white"
+              className="inline-flex min-h-6 items-center transition-colors hover:text-white"
             >
               {l.label}
             </a>
@@ -28,7 +29,7 @@ export default function Footer() {
         </p>
         <div className="flex items-center gap-6 text-xs md:justify-end">
           <CookieSettingsButton label={footer.cookies} />
-          <a href="#top" className="transition-colors hover:text-white">
+          <a href="#top" className="inline-flex min-h-6 items-center transition-colors hover:text-white">
             {footer.backToTop}
           </a>
         </div>

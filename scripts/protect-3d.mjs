@@ -11,8 +11,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 // [origen, salida, nombre del .glb]. El suelo horneado (f.png) y el HDRI van sin cifrar: se copian a mano.
 const SETS = [
   ["_source/3d/halo", "public/3d/h", "anillo-halo.glb"],          // portada + pieza 1 de ofertas
-  ["_source/3d/entrelazado", "public/3d/p2", "anillo.glb"],       // ofertas, pieza 2
-  ["_source/3d/trespiedras", "public/3d/p3", "anillo.glb"],       // ofertas, pieza 3
+  // Retiradas de public el 15-12-2026 (sección de ofertas oculta; estaban publicadas sin usarse). Al reactivar la
+  // sección, volver a activar estas dos líneas con una versión web degradada del modelo, no la de producción.
+  // ["_source/3d/entrelazado", "public/3d/p2", "anillo.glb"],    // ofertas, pieza 2
+  // ["_source/3d/trespiedras", "public/3d/p3", "anillo.glb"],    // ofertas, pieza 3
 ];
 const fileList = (glb) => [
   [glb, "a.bin"],

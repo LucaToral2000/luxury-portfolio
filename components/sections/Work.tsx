@@ -7,13 +7,13 @@ import WorkGallery from "@/components/WorkGallery";
 import { getWorkMedia } from "@/content/work-media";
 import { getDict } from "@/lib/i18n";
 import type { WorkProject } from "@/content/types";
-import poster from "@/assets/images/work-ambient-poster.webp";
+import poster from "@/assets/images/hero-ambient-poster.webp";
 
 // "Examples of my work": muestra, no "lo mejor". Doce proyectos reales en una sola rejilla; cada tarjeta es una pequeña
 // galería (portada + recursos que se descubren al pasar el ratón, con el teclado o tocando en móvil).
 // Textos en content/en.ts y es.ts → work.projects; medios en content/work-media.ts.
 // Título a la izquierda (fijo al hacer scroll) y rejilla de 3 columnas a la derecha.
-// Fondo: vídeo de taller muy oscurecido, como el del hero y Services (_source/work/VIDEO-LICENSE.md).
+// Fondo: taller de joyería en penumbra, muy oscurecido (_source/hero/VIDEO-LICENSE.md; intercambiado con el hero el 15-12-2026).
 const GRID = "grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-5 md:gap-y-9";
 
 export default function Work() {
@@ -37,7 +37,7 @@ export default function Work() {
 
   return (
     <section id="work" className="relative z-10 overflow-clip border-t border-white/10 px-5 py-20 sm:px-8 md:px-20 md:py-28">
-      <AmbientVideo src="/video/work-bg/work-ambient.mp4" poster={poster} className="opacity-45 saturate-[0.8] md:opacity-55" />
+      <AmbientVideo src="/video/hero/hero-ambient.mp4" poster={poster} className="opacity-45 saturate-[0.8] md:opacity-55" />
       {/* Negro arriba/abajo para fundir con las secciones vecinas y velo general para que las tarjetas manden */}
       <div
         aria-hidden

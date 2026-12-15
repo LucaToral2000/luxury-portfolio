@@ -423,6 +423,11 @@ export async function start(container, { assets, key, interactive = true, maxPix
   controls.enableZoom = false;   // se decide en cada giro de rueda (ver onWheelCapture)
   controls.enabled = interactive;
   if (!interactive) renderer.domElement.style.pointerEvents = 'none';
+  // Táctil: OrbitControls pone touch-action:none y atrapa la página. Con pan-y el deslizamiento vertical sigue
+  // bajando la página y el horizontal gira la pieza; con dos dedos se acerca o se aleja.
+  if (interactive) renderer.domElement.style.touchAction = 'pan-y';
+  const onPointerDownCapture = (e) => { if (e.pointerType === 'touch') controls.enableZoom = true; };
+  renderer.domElement.addEventListener('pointerdown', onPointerDownCapture, { capture: true });
   renderer.domElement.style.display = 'block';
 
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -690,6 +695,7 @@ export async function start(container, { assets, key, interactive = true, maxPix
     renderer.setAnimationLoop(null);
     ro.disconnect(); io.disconnect(); controls.dispose();
     container.removeEventListener('wheel', onWheelCapture, { capture: true });
+    renderer.domElement.removeEventListener('pointerdown', onPointerDownCapture, { capture: true });
     scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); });
     metalRT?.dispose(); cubeRT.dispose(); pmrem.dispose(); hdr.dispose(); floorTex.dispose();
     composer.dispose?.(); renderer.dispose(); renderer.forceContextLoss();

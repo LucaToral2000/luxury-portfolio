@@ -1,11 +1,12 @@
 import AmbientVideo from "@/components/AmbientVideo";
-import heroAmbientPoster from "@/assets/images/hero-ambient-poster.webp";
+import heroAmbientPoster from "@/assets/images/work-ambient-poster.webp";
 import Image, { getImageProps } from "next/image";
 import viewerPosterWide from "@/assets/images/hero-viewer-wide.webp";
 import viewerPoster from "@/assets/images/hero-viewer.webp";
 import SplitText from "@/components/SplitText";
 import HeroViewer from "@/components/viewer/HeroViewer";
 import { getDict } from "@/lib/i18n";
+import { preload } from "react-dom";
 
 /**
  * LAYOUT "centered" = prueba del 08-12-2026 (referencia AxiomAI): nombre del estudio centrado, el titular de LinkedIn y
@@ -28,25 +29,43 @@ function HeroCentered() {
     fill: true,
     sizes: "(min-width: 768px) min(1500px, 80vw), 92vw",
   } as const;
+  // LCP: carga inmediata y precarga de la variante que toca a cada ancho (getImageProps carga en lazy por defecto).
   const { props: wide } = getImageProps({
     ...common,
     src: viewerPosterWide,
+    loading: "eager",
     fetchPriority: "high",
   });
   const { props: square } = getImageProps({
     ...common,
     src: viewerPoster,
+    loading: "eager",
     fetchPriority: "high",
+  });
+  preload(square.src, {
+    as: "image",
+    imageSrcSet: square.srcSet,
+    imageSizes: square.sizes,
+    fetchPriority: "high",
+    media: "(max-width: 767px)",
+  });
+  preload(wide.src, {
+    as: "image",
+    imageSrcSet: wide.srcSet,
+    imageSizes: wide.sizes,
+    fetchPriority: "high",
+    media: "(min-width: 768px)",
   });
 
   return (
     <section className="relative overflow-hidden px-4 pb-16 pt-28 sm:px-6 md:px-8 md:pb-20 md:pt-32 lg:px-12">
-      {/* Fondo: taller de joyería en penumbra (Pexels, ver _source/hero/VIDEO-LICENSE.md), muy oscurecido como el de
+      {/* Fondo: limando un anillo en el banco (Pexels, ver _source/work/VIDEO-LICENSE.md; intercambiado con Examples el 15-12-2026), muy oscurecido como el de
           Services. Se carga después del load para no retrasar el póster del visor (LCP). */}
       <AmbientVideo
-        src="/video/hero/hero-ambient.mp4"
+        src="/video/work-bg/work-ambient.mp4"
         poster={heroAmbientPoster}
         afterLoad
+        eagerPoster
         className="opacity-45 saturate-[0.8] md:opacity-55"
       />
       <div
@@ -59,15 +78,17 @@ function HeroCentered() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1500px] text-center">
-        <h1 className="intro font-serif text-[clamp(2.75rem,5vw,4.5rem)] font-normal leading-[0.95] tracking-[-0.01em]">
+        {/* SEO (auditoría 15-12-2026): el H1 es el rol con las palabras clave; "LT Design" queda como marca visual.
+            Mismo aspecto que antes: solo cambian las etiquetas. */}
+        <p className="intro font-serif text-[clamp(2.75rem,5vw,4.5rem)] font-normal leading-[0.95] tracking-[-0.01em]">
           <SplitText text={hero.brand} step={110} />
-        </h1>
-        <p
-          className="intro-item mx-auto mt-4 text-lg text-neutral-100 md:mt-5 md:text-xl md:font-light"
+        </p>
+        <h1
+          className="intro-item mx-auto mt-4 text-lg font-normal text-neutral-100 md:mt-5 md:text-xl md:font-light"
           style={{ "--intro-delay": "600ms" } as React.CSSProperties}
         >
           {hero.lead}
-        </p>
+        </h1>
         <ul
           className="intro-item mx-auto mt-3 flex flex-col items-center gap-1 text-sm text-neutral-400 md:mt-4 xl:flex-row xl:justify-center xl:gap-0"
           style={{ "--intro-delay": "750ms" } as React.CSSProperties}
@@ -97,6 +118,7 @@ function HeroCentered() {
           </picture>
           <HeroViewer
             hint={hero.viewerNote}
+            hintTouch={hero.viewerNoteTouch}
             zoomIn={hero.viewerZoomIn}
             zoomOut={hero.viewerZoomOut}
           />
@@ -194,6 +216,7 @@ function HeroSplit() {
               />
               <HeroViewer
                 hint={hero.viewerNote}
+                hintTouch={hero.viewerNoteTouch}
                 zoomIn={hero.viewerZoomIn}
                 zoomOut={hero.viewerZoomOut}
               />

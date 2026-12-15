@@ -40,6 +40,9 @@ const securityHeaders = [
 const modelHeaders = [
   { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
   { key: "X-Robots-Tag", value: "noindex, nofollow, noai, noimageai" },
+  // Vercel pone "*" por defecto en los estáticos: los modelos solo se pueden leer desde la propia web (auditoría 15-12-2026).
+  { key: "Access-Control-Allow-Origin", value: "https://www.lucatoral.com" },
+  { key: "Vary", value: "Origin" },
 ];
 
 const nextConfig: NextConfig = {

@@ -77,6 +77,8 @@ export type Dictionary = {
     /** Indicador "01 Explore" bajo la frase: baja a la siguiente sección */
     explore: { index: string; label: string; href: string };
     viewerNote: string;
+    /** Pista del visor en pantallas táctiles (el gesto vertical baja la página). */
+    viewerNoteTouch: string;
     viewerZoomIn: string;
     viewerZoomOut: string;
     viewerAlt: string;

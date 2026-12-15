@@ -13,7 +13,23 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: about.metaTitle,
     description: about.metaDescription,
     alternates: { canonical: localePath(l, "/about"), languages: { en: "/about", es: "/es/about", "x-default": "/about" } },
-    openGraph: { url: localePath(l, "/about"), title: `${about.metaTitle} | ${site.name}`, description: about.metaDescription, type: "profile" },
+    // Next sustituye (no mezcla) el openGraph y el twitter del layout: hay que repetir imagen, sitio e idioma aquí.
+    openGraph: {
+      type: "profile",
+      url: localePath(l, "/about"),
+      siteName: site.name,
+      title: `${about.metaTitle} | ${site.name}`,
+      description: about.metaDescription,
+      locale: site.locale,
+      alternateLocale: l === "es" ? ["en_US"] : ["es_ES"],
+      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `${about.metaTitle} | ${site.name}` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${about.metaTitle} | ${site.name}`,
+      description: about.metaDescription,
+      images: ["/og-image.jpg"],
+    },
   };
 }
 
