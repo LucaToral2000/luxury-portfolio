@@ -25,7 +25,9 @@ Antes de tocar APIs de Next, lee la guía correspondiente en `node_modules/next/
 - `components/archive/` → galería con filtros por marca + lightbox (teclado, swipe).
 - `assets/` → imágenes optimizadas (WebP) importadas de forma estática por `next/image` (AVIF/WebP, blur placeholder, caché inmutable).
 - `_source/` → originales. `npm run images` regenera `assets/` desde aquí.
-- `public/` → solo `og-image.jpg` (1200×630) y `images/grain.png`.
+- `public/` → miniaturas de enlaces `og-2026-12b-en.jpg` / `og-2026-12b-es.jpg` (1200×630, anillo halo sobre seda azul;
+  rutas en `lib/og.ts`; al cambiarlas, nombre nuevo porque LinkedIn/WhatsApp cachean por URL; script en
+  `Claude outputs/og/`) e `images/grain.png`. `og-image.jpg` y `og-2026-12-*.jpg` ya no se usan (se pueden borrar).
 - Efectos de escritorio (Lenis, cursor glow, parallax, imán) se desactivan en táctil y con `prefers-reduced-motion`.
 
 ## Añadir una pieza al archive

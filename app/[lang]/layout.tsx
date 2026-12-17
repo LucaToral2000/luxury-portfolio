@@ -4,6 +4,7 @@ import Analytics from "@/components/Analytics";
 import { notFound } from "next/navigation";
 import { getMotlle } from "@/content/motlle";
 import { getDict, isLocale, locales, setLocale } from "@/lib/i18n";
+import { ogImage } from "@/lib/og";
 import "../globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   const { site } = getDict(isLocale(lang) ? lang : "en");
   const home = lang === "es" ? "/es" : "/";
+  const og = ogImage(lang, site.title);
   return {
     metadataBase: new URL(site.url),
     title: { default: site.title, template: `%s | ${site.name}` },
@@ -40,13 +42,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       description: site.shortDescription,
       locale: site.locale,
       alternateLocale: lang === "es" ? ["en_US"] : ["es_ES"],
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: site.title }],
+      images: [og],
     },
     twitter: {
       card: "summary_large_image",
       title: site.title,
       description: site.shortDescription,
-      images: ["/og-image.jpg"],
+      images: [og],
     },
     robots: { index: true, follow: true },
     formatDetection: { telephone: false },

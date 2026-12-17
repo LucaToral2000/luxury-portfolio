@@ -12,6 +12,7 @@ import Services from "@/components/sections/Services";
 import Work from "@/components/sections/Work";
 import type { Locale } from "@/content/types";
 import { getDict, isLocale, setLocale } from "@/lib/i18n";
+import { ogImagePath } from "@/lib/og";
 
 // Sección de ofertas ("Launch your collection" / "Interactive 3D"): desactivada el 14-12-2026, Luca la rehace aparte.
 // El componente y sus textos siguen en el proyecto; para volver a mostrarla, poner true.
@@ -27,7 +28,7 @@ function buildJsonLd(lang: Locale) {
       "@id": `${site.url}/#person`,
       name: site.name,
       url: site.url,
-      image: `${site.url}/og-image.jpg`,
+      image: `${site.url}${ogImagePath(lang)}`,
       jobTitle: "3D Jewelry CAD & Product Developer",
       description: site.description,
       address: { "@type": "PostalAddress", addressLocality: "Barcelona", addressCountry: "ES" },
@@ -39,7 +40,7 @@ function buildJsonLd(lang: Locale) {
       "@id": `${site.url}/#service`,
       name: `${site.name}, 3D jewelry development`,
       url: site.url,
-      image: `${site.url}/og-image.jpg`,
+      image: `${site.url}${ogImagePath(lang)}`,
       description: site.description,
       founder: { "@id": `${site.url}/#person` },
       areaServed: "Worldwide",

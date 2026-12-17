@@ -4,6 +4,7 @@ import MainEffects from "@/components/MainEffects";
 import SiteNav from "@/components/SiteNav";
 import About from "@/components/sections/About";
 import { getDict, isLocale, localePath, setLocale } from "@/lib/i18n";
+import { ogImage } from "@/lib/og";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -22,13 +23,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       description: about.metaDescription,
       locale: site.locale,
       alternateLocale: l === "es" ? ["en_US"] : ["es_ES"],
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `${about.metaTitle} | ${site.name}` }],
+      images: [ogImage(l, `${about.metaTitle} | ${site.name}`)],
     },
     twitter: {
       card: "summary_large_image",
       title: `${about.metaTitle} | ${site.name}`,
       description: about.metaDescription,
-      images: ["/og-image.jpg"],
+      images: [ogImage(l, `${about.metaTitle} | ${site.name}`)],
     },
   };
 }
